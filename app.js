@@ -224,22 +224,32 @@
 
   (function lockLightSurfaces() {
     try {
+      var size = 128;
       var c = document.createElement("canvas");
-      c.width = 1;
-      c.height = 1;
+      c.width = size;
+      c.height = size;
       var ctx = c.getContext("2d");
       if (!ctx) return;
-      function makePng(fill) {
-        ctx.clearRect(0, 0, 1, 1);
-        ctx.fillStyle = fill;
-        ctx.fillRect(0, 0, 1, 1);
+      function makeTexturedPng(r, g, b, a, grain) {
+        var img = ctx.createImageData(size, size);
+        var d = img.data;
+        var seed = (r * 31 + g * 17 + b * 13) | 1;
+        for (var i = 0; i < d.length; i += 4) {
+          seed = (seed * 1664525 + 1013904223) | 0;
+          var n = ((seed >>> 24) / 255 - 0.5) * grain;
+          d[i] = Math.max(0, Math.min(255, r + n));
+          d[i + 1] = Math.max(0, Math.min(255, g + n));
+          d[i + 2] = Math.max(0, Math.min(255, b + n));
+          d[i + 3] = a;
+        }
+        ctx.putImageData(img, 0, 0);
         return 'url("' + c.toDataURL("image/png") + '")';
       }
       var root = document.documentElement.style;
-      root.setProperty("--paper-img", makePng("#f8f1e8"));
-      root.setProperty("--pearl-veil-img", makePng("rgba(247,238,230,0.74)"));
-      root.setProperty("--pg-back-img", makePng("#e6dbcf"));
-      root.setProperty("--panel-img", makePng("rgba(255,255,255,0.45)"));
+      root.setProperty("--paper-img", makeTexturedPng(249, 242, 234, 255, 10));
+      root.setProperty("--pearl-veil-img", makeTexturedPng(247, 238, 230, 188, 6));
+      root.setProperty("--pg-back-img", makeTexturedPng(230, 219, 207, 255, 8));
+      root.setProperty("--panel-img", makeTexturedPng(255, 252, 248, 128, 6));
     } catch (e) {}
   })();
 

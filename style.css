@@ -1,18 +1,17 @@
 :root{
-  color-scheme:light only;
+  color-scheme:only light;
   forced-color-adjust:none;
   --night:#1a0207; --cherry:#2c050c; --velvet:#4a0915; --ruby:#8f1426; --garnet:#b3263a;
   --gold:#d9b47c; --gold2:#f3dcae; --pearl:#f7eee6; --ink:#3b0710;
   --script:"Corinthia","Snell Roundhand",cursive; --disp:"Gilda Display","Gilda","Didot",serif; --serif:"Cormorant Garamond","Cormorant","Garamond",serif; --sans:"Albert Sans","Albert",system-ui,sans-serif;
   --pad:22px; --col:400px; --ease:cubic-bezier(.2,.7,.2,1); --spring:cubic-bezier(.3,1.45,.5,1);
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .28 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
-  --paper:var(--grain) 0 0/220px,var(--paper-img,linear-gradient(170deg,#fdf9f4,#f3eae0));
+  --paper:var(--paper-img,linear-gradient(170deg,#fdf9f4,#f3eae0));
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;color-scheme:light only;forced-color-adjust:none;background:var(--night);overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;color-scheme:only light;forced-color-adjust:none;background:var(--night);overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth}
 html:fullscreen,html:-webkit-full-screen{background:var(--night);width:100%;height:100%}
-body{margin:0;color-scheme:light only;forced-color-adjust:none;background:var(--night);color:var(--pearl);font:400 18px/1.6 var(--serif);overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;-webkit-font-smoothing:antialiased}
-section,article,input,textarea,button{color-scheme:light only}
+body{margin:0;color-scheme:only light;forced-color-adjust:none;background:var(--night);color:var(--pearl);font:400 18px/1.6 var(--serif);overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;-webkit-font-smoothing:antialiased}
+section,article,input,textarea,button{color-scheme:only light}
 html.is-intro,html.is-intro body{overflow:hidden;height:100%}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
