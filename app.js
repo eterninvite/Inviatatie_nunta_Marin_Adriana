@@ -762,11 +762,14 @@
     function envLayout() {
       var eh = env.offsetHeight;
       var nh = note.offsetHeight;
-      var top = eh * 0.12;
-      var lift = Math.max(0, top + nh - eh * 0.62);
-      env.style.marginTop = Math.max(0, lift - top + 32) + "px";
+      var top = eh * 0.145;
+      var sigEl = $("letterSig");
+      var contentBottom = sigEl ? sigEl.offsetTop + sigEl.offsetHeight + 10 : nh - 100;
+      var lift = Math.max(0, top + contentBottom - eh * 0.545);
+      env.style.marginTop = Math.max(0, lift - top + 28) + "px";
       note.style.setProperty("--rise", (risen ? -lift : 0) + "px");
-      if (!risen) note.style.setProperty("--cut", Math.max(0, top + nh - eh + 16) + "px");
+      var curTop = risen ? top - lift : top;
+      note.style.setProperty("--cut", Math.max(0, curTop + nh - eh + 28) + "px");
     }
     function rise() {
       if (risen) return;
@@ -776,7 +779,7 @@
       (function loop(n) {
         var er = env.getBoundingClientRect();
         var nr = note.getBoundingClientRect();
-        note.style.setProperty("--cut", Math.max(0, nr.bottom - er.bottom + 16) + "px");
+        note.style.setProperty("--cut", Math.max(0, nr.bottom - er.bottom + 28) + "px");
         if (n - t0 < 2800) requestAnimationFrame(loop);
       })(t0);
     }
