@@ -222,34 +222,121 @@
 
   applyConfig();
 
+  var applySurfaceImages = function () {};
   (function lockLightSurfaces() {
     try {
-      var size = 128;
+      var size = 256;
       var c = document.createElement("canvas");
       c.width = size;
       c.height = size;
       var ctx = c.getContext("2d");
       if (!ctx) return;
-      function makeTexturedPng(r, g, b, a, grain) {
+
+      function makePhotoJpeg(r, g, b, spread) {
         var img = ctx.createImageData(size, size);
         var d = img.data;
-        var seed = (r * 31 + g * 17 + b * 13) | 1;
-        for (var i = 0; i < d.length; i += 4) {
-          seed = (seed * 1664525 + 1013904223) | 0;
-          var n = ((seed >>> 24) / 255 - 0.5) * grain;
-          d[i] = Math.max(0, Math.min(255, r + n));
-          d[i + 1] = Math.max(0, Math.min(255, g + n));
-          d[i + 2] = Math.max(0, Math.min(255, b + n));
-          d[i + 3] = a;
+        var seed = (r * 37 + g * 19 + b * 11) | 1;
+        for (var y = 0; y < size; y++) {
+          var waveY = Math.sin((y / size) * Math.PI * 2) * (spread * 0.45);
+          for (var x = 0; x < size; x++) {
+            var idx = (y * size + x) * 4;
+            var waveX = Math.cos((x / size) * Math.PI * 2) * (spread * 0.35);
+            seed = (seed * 1664525 + 1013904223) | 0;
+            var n = ((seed >>> 24) / 255 - 0.5) * spread + waveY + waveX;
+            d[idx] = Math.max(0, Math.min(255, Math.round(r + n)));
+            d[idx + 1] = Math.max(0, Math.min(255, Math.round(g + n * 0.92)));
+            d[idx + 2] = Math.max(0, Math.min(255, Math.round(b + n * 0.85)));
+            d[idx + 3] = 255;
+          }
         }
         ctx.putImageData(img, 0, 0);
-        return 'url("' + c.toDataURL("image/png") + '")';
+        return c.toDataURL("image/jpeg", 0.92);
       }
+
+      var paperSrc = makePhotoJpeg(250, 243, 235, 16);
+      var pearlSrc = makePhotoJpeg(246, 237, 229, 16);
+      var pgBackSrc = makePhotoJpeg(230, 219, 207, 16);
+      var panelSrc = makePhotoJpeg(253, 249, 244, 14);
+      var rubyBtnSrc = makePhotoJpeg(143, 20, 38, 18);
+      var inkJpeg = makePhotoJpeg(59, 7, 16, 16);
+      var rubyJpeg = makePhotoJpeg(143, 20, 38, 16);
+      var pearlTextJpeg = makePhotoJpeg(247, 238, 230, 14);
+
       var root = document.documentElement.style;
-      root.setProperty("--paper-img", makeTexturedPng(249, 242, 234, 255, 10));
-      root.setProperty("--pearl-veil-img", makeTexturedPng(247, 238, 230, 188, 6));
-      root.setProperty("--pg-back-img", makeTexturedPng(230, 219, 207, 255, 8));
-      root.setProperty("--panel-img", makeTexturedPng(255, 252, 248, 128, 6));
+      root.setProperty("--ink-jpeg", 'url("' + inkJpeg + '")');
+      root.setProperty("--ruby-jpeg", 'url("' + rubyJpeg + '")');
+      root.setProperty("--pearl-text-jpeg", 'url("' + pearlTextJpeg + '")');
+
+      function ensureBgImg(el, src, wrapClass) {
+        if (!el) return;
+        for (var i = 0; i < el.children.length; i++) {
+          var ch = el.children[i];
+          if (ch.classList.contains("surface-bg")) {
+            ch.src = src;
+            return;
+          }
+          if (wrapClass && ch.classList.contains(wrapClass)) {
+            var inner = ch.querySelector(".surface-bg");
+            if (inner) inner.src = src;
+            return;
+          }
+        }
+        var img = document.createElement("img");
+        img.className = "surface-bg";
+        img.alt = "";
+        img.setAttribute("aria-hidden", "true");
+        img.decoding = "sync";
+        img.src = src;
+        if (wrapClass) {
+          var w = document.createElement("div");
+          w.className = wrapClass;
+          w.setAttribute("aria-hidden", "true");
+          w.appendChild(img);
+          el.insertBefore(w, el.firstChild);
+        } else {
+          el.insertBefore(img, el.firstChild);
+        }
+      }
+
+      applySurfaceImages = function () {
+        document.querySelectorAll(".s-pearl").forEach(function (el) {
+          ensureBgImg(el, pearlSrc, "pearl-bg");
+        });
+        document.querySelectorAll(".note, .wcard, .pg__f").forEach(function (el) {
+          ensureBgImg(el, paperSrc);
+        });
+        document.querySelectorAll(".pg__b").forEach(function (el) {
+          ensureBgImg(el, pgBackSrc);
+        });
+        document.querySelectorAll(".gift-panel").forEach(function (el) {
+          ensureBgImg(el, panelSrc);
+        });
+        document.querySelectorAll(".btn--ruby").forEach(function (el) {
+          ensureBgImg(el, rubyBtnSrc);
+        });
+        document.documentElement.classList.add("has-tex");
+      };
+
+      applySurfaceImages();
+
+      var emb = new Image();
+      emb.onload = function () {
+        try {
+          var ec = document.createElement("canvas");
+          ec.width = 512;
+          ec.height = 512;
+          var ectx = ec.getContext("2d");
+          if (!ectx) return;
+          ectx.drawImage(emb, 0, 0, 512, 512);
+          ectx.fillStyle = "rgba(247, 238, 230, 0.74)";
+          ectx.fillRect(0, 0, 512, 512);
+          pearlSrc = ec.toDataURL("image/jpeg", 0.9);
+          document.querySelectorAll(".s-pearl > .pearl-bg > .surface-bg").forEach(function (img) {
+            img.src = pearlSrc;
+          });
+        } catch (err) {}
+      };
+      emb.src = "./assets/emboss.jpg";
     } catch (e) {}
   })();
 
@@ -771,10 +858,9 @@
           "<span class=\"" +
           (me ? "day" : wkd > 4 ? "is-we" : "") +
           "\">" +
-          d +
           (me
-            ? '<svg class="ring" viewBox="0 0 100 80"><path pathLength="1" d="M60 10C38 4 12 14 10 38s22 36 46 34 38-16 34-36S66 2 40 12"/></svg>'
-            : "") +
+            ? "<i>" + d + '</i><svg class="ring" viewBox="0 0 100 80"><path pathLength="1" d="M60 10C38 4 12 14 10 38s22 36 46 34 38-16 34-36S66 2 40 12"/></svg>'
+            : d) +
           "</span>";
       }
       return h;
@@ -797,6 +883,7 @@
       })
       .join("");
     var pgs = [].slice.call(pagesEl.children);
+    applySurfaceImages();
     var dsec = $("date");
     var dstage = $("dstage");
     var desk = $("desk");
@@ -1050,6 +1137,7 @@
       var booksList = $("booksList");
       var booksEmpty = $("booksEmpty");
       var submitBtn = $("detailsSubmit");
+      var submitLabel = (submitBtn && submitBtn.querySelector("span")) || submitBtn;
       var detailsErr = $("detailsErr");
       var detailsDone = $("detailsDone");
       var detailsDoneMsg = $("detailsDoneMsg");
@@ -1295,7 +1383,7 @@
         };
 
         submitBtn.disabled = true;
-        submitBtn.textContent = "Se trimite…";
+        submitLabel.textContent = "Se trimite…";
 
         fetch(sheetUrl, {
           method: "POST",
@@ -1319,7 +1407,7 @@
           })
           .finally(function () {
             submitBtn.disabled = false;
-            submitBtn.textContent = "Trimite răspunsul";
+            submitLabel.textContent = "Trimite răspunsul";
           });
       });
 

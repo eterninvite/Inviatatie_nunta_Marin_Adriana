@@ -6,8 +6,8 @@
   <title>Marin &amp; Adriana · 12 Iunie 2027</title>
   <meta name="description" content="Marin &amp; Adriana · 12 Iunie 2027 · Mayorall">
   <meta name="theme-color" content="#1a0207">
-  <meta name="color-scheme" content="light dark">
-  <meta name="supported-color-schemes" content="light dark">
+  <meta name="color-scheme" content="only light">
+  <meta name="supported-color-schemes" content="only light">
   <meta name="darkreader-lock">
   <link rel="manifest" href="./manifest.json">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Gilda+Display&display=swap">
   <link rel="preload" href="./assets/film-ruby-first.jpg" as="image">
-  <link rel="stylesheet" href="./style.css?v=6">
-  <script src="./invitation-config.js?v=6"></script>
+  <link rel="stylesheet" href="./style.css?v=7">
+  <script src="./invitation-config.js?v=7"></script>
 </head>
 <body>
 <header class="intro" id="intro" role="button" tabindex="0" aria-label="Marin &amp; Adriana">
@@ -91,7 +91,7 @@
   <section class="sec s-pearl" id="programme" data-block="plan">
     <span class="lace lace--top" aria-hidden="true"></span>
     <div class="wrap">
-      <h2 class="t rv" style="color:var(--ruby)" id="progHeading">Programul serii</h2>
+      <h2 class="t rv" id="progHeading">Programul serii</h2>
       <p class="sub rv" id="progSub">Cum se va desfășura petrecerea</p>
       <div class="eve" id="eve">
         <span class="eve__line" aria-hidden="true"><i></i></span>
@@ -128,7 +128,7 @@
   <section class="sec s-pearl" id="wishes" data-block="details">
     <span class="lace lace--top" aria-hidden="true"></span>
     <div class="wrap">
-      <h2 class="t rv" style="color:var(--ruby)" id="wishHeading">Câteva detalii</h2>
+      <h2 class="t rv" id="wishHeading">Câteva detalii</h2>
 
       <form class="wish details-form" id="detailsForm" novalidate="">
         <article class="wcard wcard--form rv">
@@ -143,8 +143,8 @@
           <fieldset class="f">
             <legend>Confirmarea prezenței</legend>
             <div class="choice">
-              <label><input type="radio" name="dCome" value="Da"> Da, confirm prezența</label>
-              <label><input type="radio" name="dCome" value="Nu"> Din păcate, nu pot ajunge</label>
+              <label><input type="radio" name="dCome" value="Da"><span>Da, confirm prezența</span></label>
+              <label><input type="radio" name="dCome" value="Nu"><span>Din păcate, nu pot ajunge</span></label>
             </div>
             <p class="err" id="dComeErr" hidden="">Te rugăm să alegi o opțiune.</p>
           </fieldset>
@@ -169,8 +169,8 @@
           <fieldset class="f">
             <legend>Aveți nevoie de transport organizat de către noi?</legend>
             <div class="choice">
-              <label><input type="radio" name="dTransport" value="Nu"> Nu, venim pe cont propriu</label>
-              <label><input type="radio" name="dTransport" value="Da"> Da, dorim transport organizat</label>
+              <label><input type="radio" name="dTransport" value="Nu"><span>Nu, venim pe cont propriu</span></label>
+              <label><input type="radio" name="dTransport" value="Da"><span>Da, dorim transport organizat</span></label>
             </div>
           </fieldset>
 
@@ -227,7 +227,7 @@
         </article>
 
         <div class="details-actions rv">
-          <button class="btn btn--ruby btn--wide" type="submit" id="detailsSubmit">Trimite răspunsul</button>
+          <button class="btn btn--ruby btn--wide" type="submit" id="detailsSubmit"><span>Trimite răspunsul</span></button>
           <p class="err details-err" id="detailsErr" hidden=""></p>
         </div>
       </form>
@@ -236,7 +236,7 @@
         <h3>Mulțumim!</h3>
         <p id="detailsDoneMsg">Răspunsul tău a fost înregistrat cu succes.</p>
         <div class="details-done__btns">
-          <button class="btn btn--ruby-outline" type="button" id="detailsAgain">Trimite alt răspuns</button>
+          <button class="btn btn--ruby-outline" type="button" id="detailsAgain"><span>Trimite alt răspuns</span></button>
         </div>
       </article>
     </div>
@@ -330,7 +330,7 @@
     <line x1="21" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
   </svg>
 </button>
-<script src="./calendar.js?v=6"></script>
-<script src="./app.js?v=6"></script>
+<script src="./calendar.js?v=7"></script>
+<script src="./app.js?v=7"></script>
 </body>
 </html>
