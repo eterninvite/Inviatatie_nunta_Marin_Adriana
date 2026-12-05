@@ -222,6 +222,27 @@
 
   applyConfig();
 
+  (function lockLightSurfaces() {
+    try {
+      var c = document.createElement("canvas");
+      c.width = 1;
+      c.height = 1;
+      var ctx = c.getContext("2d");
+      if (!ctx) return;
+      function makePng(fill) {
+        ctx.clearRect(0, 0, 1, 1);
+        ctx.fillStyle = fill;
+        ctx.fillRect(0, 0, 1, 1);
+        return 'url("' + c.toDataURL("image/png") + '")';
+      }
+      var root = document.documentElement.style;
+      root.setProperty("--paper-img", makePng("#f8f1e8"));
+      root.setProperty("--pearl-veil-img", makePng("rgba(247,238,230,0.74)"));
+      root.setProperty("--pg-back-img", makePng("#e6dbcf"));
+      root.setProperty("--panel-img", makePng("rgba(255,255,255,0.45)"));
+    } catch (e) {}
+  })();
+
   (function initFullscreen() {
     var isMobile =
       (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ||
