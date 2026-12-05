@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ro" class="is-intro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marin &amp; Adriana · 12 Iunie 2027</title>
+  <meta name="description" content="Marin &amp; Adriana · 12 Iunie 2027 · Mayorall">
+  <meta name="theme-color" content="#1a0207">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta property="og:title" content="Marin &amp; Adriana · 12 Iunie 2027">
+  <meta property="og:description" content="Marin &amp; Adriana · 12 Iunie 2027 · Mayorall">
+  <meta property="og:image" content="./assets/film-ruby-first.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Gilda+Display&display=swap">
+  <link rel="preload" href="./assets/film-ruby-first.jpg" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./invitation-config.js"></script>
+</head>
+<body>
+<header class="intro" id="intro" role="button" tabindex="0" aria-label="Marin &amp; Adriana">
+  <img class="intro__blur" id="introBlur" src="./assets/film-ruby-first.jpg" alt="" aria-hidden="true">
+  <div class="intro__box">
+    <video class="intro__v" id="film" poster="./assets/film-ruby-first.jpg" muted="" playsinline="" webkit-playsinline="" preload="auto" disablepictureinpicture="" aria-label="Film de deschidere"></video>
+    <img class="intro__still" id="introStill" src="./assets/film-ruby-first.jpg" alt="" aria-hidden="true">
+    <canvas class="intro__seq" id="anim" aria-hidden="true"></canvas>
+    <img class="intro__last" id="introLast" src="./assets/film-ruby-last.jpg" alt="" aria-hidden="true">
+  </div>
+  <div class="intro__shade" aria-hidden="true"></div>
+  <div class="intro__veil" aria-hidden="true"></div>
+  <div class="intro__hint">
+    <p class="intro__blow" id="introBlow">Atinge sclipiciul</p>
+    <p class="intro__or" id="introOr">apasă de 3 ori pentru a deschide</p>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  </div>
+  <div class="hero" aria-live="polite">
+    <p class="hero__tog" id="heroFor">Împreună cu familiile lor</p>
+    <h1 class="hero__names"><span class="hero__n hero__n--1" id="heroBride">Marin</span><span class="hero__amp">&amp;</span><span class="hero__n hero__n--2" id="heroGroom">Adriana</span></h1>
+    <p class="hero__inv" id="heroInv">vă invită să sărbătoriți nunta lor</p>
+    <p class="hero__date" id="heroDate">12 06 2027</p>
+    <p class="hero__place" id="heroPlace">Mayorall</p>
+  </div>
+</header>
+
+<main id="page">
+  <section class="sec s-silk letter" id="letter" data-block="letter">
+    <div class="wrap">
+      <div class="env" id="env" aria-label="Scrisoare">
+        <div class="env__back"></div>
+        <article class="note" id="note">
+          <img class="note__pin" src="./assets/pearl-pin.webp" alt="" aria-hidden="true"><span class="note__hole" aria-hidden="true"></span>
+          <h2 id="dear">Dragă familie și prieteni</h2>
+          <p class="letter__txt" id="letterMsg" dir="auto">Ne-ar face o deosebită bucurie să sărbătorim această zi alături de voi.</p>
+          <p class="letter__godparents" id="letterGodparents"><span>Alături de nănașii</span><strong>Irina &amp; Vadim</strong></p>
+          <p class="letter__sig" id="letterSig">Marin &amp; Adriana</p>
+        </article>
+        <div class="env__front"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-velvet dsec" id="date" data-block="calendar">
+    <div class="dstage" id="dstage">
+      <h2 class="t rv" id="calHeading">Salvează data</h2>
+      <p class="sub rv" id="calSub">Întoarce paginile până la ziua noastră</p>
+      <div class="desk" id="desk" role="img" aria-label="Calendarul nunții">
+        <div class="desk__board"></div>
+        <div id="pages"></div>
+        <div class="desk__head" id="deskHead" aria-hidden="true">M &amp; A</div>
+        <img class="desk__pearls" src="./assets/pearls-strand.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="dinfo">
+        <p class="dinfo__d"><b id="calLong">Sâmbătă, 12 Iunie 2027</b><span id="calNote">întâmpinarea invitaților de la 18:00</span></p>
+        <button class="btn btn--gold" id="calAdd" type="button">Adaugă în calendar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-pearl" id="programme" data-block="plan">
+    <span class="lace lace--top" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2 class="t rv" style="color:var(--ruby)" id="progHeading">Programul serii</h2>
+      <p class="sub rv" id="progSub">Cum se va desfășura petrecerea</p>
+      <div class="eve" id="eve">
+        <span class="eve__line" aria-hidden="true"><i></i></span>
+        <ol id="progList"></ol>
+      </div>
+    </div>
+    <span class="lace lace--bot" aria-hidden="true"></span>
+  </section>
+
+  <section class="sec s-night" id="venue" data-block="venue">
+    <div class="wrap">
+      <h2 class="t rv">Unde</h2>
+      <figure class="arch rv" id="venueArch"><div class="arch__in"><img id="venueImg" src="./assets/table-red.jpg" alt="O masă festivă luminată de lumânări" loading="lazy"></div></figure>
+      <p class="v-name rv" id="venueName">Mayorall</p>
+      <p class="v-addr rv" id="venueAddr">Mayorall</p>
+      <div class="v-acts rv">
+        <a class="btn btn--gold" id="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Mayorall" target="_blank" rel="noopener">Obține indicații</a>
+      </div>
+      <div class="v-map rv"><iframe class="map" id="map" title="Harta locației" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe></div>
+      <div class="v-how rv" id="venueHow" hidden=""></div>
+    </div>
+  </section>
+
+  <section class="sec s-silk" id="dress" data-block="dress">
+    <div class="wrap">
+      <h2 class="t rv" id="dressHeading">Cod vestimentar</h2>
+      <p class="sub rv" id="swName"></p>
+      <div class="fab rv" id="fabGrid" hidden=""></div>
+      <ul class="pal rv" id="sw" aria-label="Culorile noastre" hidden=""></ul>
+      <dl class="dc rv"><p id="dressDetail">Ținută de seară</p></dl>
+    </div>
+  </section>
+
+  <section class="sec s-pearl" id="wishes" data-block="details">
+    <span class="lace lace--top" aria-hidden="true"></span>
+    <div class="wrap">
+      <h2 class="t rv" style="color:var(--ruby)" id="wishHeading">Câteva detalii</h2>
+
+      <form class="wish details-form" id="detailsForm" novalidate="">
+        <article class="wcard wcard--form rv">
+          <h3>Confirmarea prezenței</h3>
+
+          <div class="f">
+            <label for="dName">Nume și prenume</label>
+            <input class="in" id="dName" name="nume" type="text" autocomplete="name" placeholder="Ex: Popescu Andrei" required="" aria-describedby="dNameErr">
+            <p class="err" id="dNameErr" hidden="">Te rugăm să scrii numele și prenumele.</p>
+          </div>
+
+          <fieldset class="f">
+            <legend>Confirmarea prezenței</legend>
+            <div class="choice">
+              <label><input type="radio" name="dCome" value="Da"> Da, confirm prezența</label>
+              <label><input type="radio" name="dCome" value="Nu"> Din păcate, nu pot ajunge</label>
+            </div>
+            <p class="err" id="dComeErr" hidden="">Te rugăm să alegi o opțiune.</p>
+          </fieldset>
+
+          <div class="f-row" id="dPersonsWrap">
+            <div class="f">
+              <label for="dAdults">Persoane mature</label>
+              <input class="in" id="dAdults" name="mature" type="number" min="1" max="15" value="1" inputmode="numeric" aria-describedby="dAdultsErr">
+              <p class="err" id="dAdultsErr" hidden="">Minim 1 persoană matură.</p>
+            </div>
+            <div class="f">
+              <label for="dMinors">Minori</label>
+              <input class="in" id="dMinors" name="minori" type="number" min="0" max="15" value="0" inputmode="numeric" aria-describedby="dMinorsErr">
+              <p class="err" id="dMinorsErr" hidden="">Număr invalid.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="wcard wcard--form rv" id="dTransportCard">
+          <h3>Transport</h3>
+
+          <fieldset class="f">
+            <legend>Aveți nevoie de transport organizat de către noi?</legend>
+            <div class="choice">
+              <label><input type="radio" name="dTransport" value="Nu"> Nu, venim pe cont propriu</label>
+              <label><input type="radio" name="dTransport" value="Da"> Da, dorim transport organizat</label>
+            </div>
+          </fieldset>
+
+          <div class="f" id="dTransportFromWrap" hidden="">
+            <label for="dTransportFrom">De unde aveți nevoie de transport?</label>
+            <input class="in" id="dTransportFrom" name="transportDeUnde" type="text" placeholder="Ex: Chișinău / Ungheni" autocomplete="off" aria-describedby="dTransportFromErr">
+            <p class="err" id="dTransportFromErr" hidden="">Te rugăm să scrii localitatea de unde ai nevoie de transport.</p>
+          </div>
+        </article>
+
+        <article class="wcard wcard--form rv" id="dGiftCard">
+          <h3>În loc de flori</h3>
+          <p class="wcard__lead">Nu avem nevoie de flori la întâmpinare. Dacă vă doriți să veniți cu ceva anume, ne-ar bucura o carte, o sticlă de alcool sau un joc de societate.</p>
+
+          <div class="gift-panels">
+            <div class="gift-panel">
+              <button class="gift-toggle" type="button" id="toggleGames" aria-expanded="false" aria-controls="panelGames">
+                <span>Vezi lista jocurilor / adaugă joc</span>
+                <i class="gift-toggle__chev" aria-hidden="true"></i>
+              </button>
+              <div class="gift-panel__body" id="panelGames" hidden="">
+                <div class="games-box">
+                  <p class="games-box__title">Jocuri deja alese de alți invitați:</p>
+                  <ul class="games-list" id="gamesList"></ul>
+                  <p class="games-box__empty" id="gamesEmpty">Se încarcă lista jocurilor…</p>
+                </div>
+                <div class="f gift-panel__field">
+                  <label for="dGame">Adaugă jocul pe care îl aduci <span class="opt">(opțional)</span></label>
+                  <input class="in" id="dGame" name="joc" type="text" placeholder="Ex: Catan, Activity, Alias..." autocomplete="off">
+                  <p class="warn" id="dGameDup" hidden="">Acest joc a fost deja ales de alt invitat — poți alege altul ca să nu se repete.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="gift-panel">
+              <button class="gift-toggle" type="button" id="toggleBooks" aria-expanded="false" aria-controls="panelBooks">
+                <span>Vezi lista cărților / adaugă carte</span>
+                <i class="gift-toggle__chev" aria-hidden="true"></i>
+              </button>
+              <div class="gift-panel__body" id="panelBooks" hidden="">
+                <div class="games-box">
+                  <p class="games-box__title">Cărți deja alese de alți invitați:</p>
+                  <ul class="games-list" id="booksList"></ul>
+                  <p class="games-box__empty" id="booksEmpty">Se încarcă lista cărților…</p>
+                </div>
+                <div class="f gift-panel__field">
+                  <label for="dBook">Adaugă cartea pe care o aduci <span class="opt">(opțional)</span></label>
+                  <input class="in" id="dBook" name="carte" type="text" placeholder="Ex: Titlul cărții – Autor" autocomplete="off">
+                  <p class="warn" id="dBookDup" hidden="">Această carte a fost deja aleasă de alt invitat — poți alege alta ca să nu se repete.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="details-actions rv">
+          <button class="btn btn--ruby btn--wide" type="submit" id="detailsSubmit">Trimite răspunsul</button>
+          <p class="err details-err" id="detailsErr" hidden=""></p>
+        </div>
+      </form>
+
+      <article class="wcard wcard--done" id="detailsDone" hidden="" role="status" tabindex="-1">
+        <h3>Mulțumim!</h3>
+        <p id="detailsDoneMsg">Răspunsul tău a fost înregistrat cu succes.</p>
+        <div class="details-done__btns">
+          <button class="btn btn--ruby-outline" type="button" id="detailsAgain">Trimite alt răspuns</button>
+        </div>
+      </article>
+    </div>
+    <span class="lace lace--bot" aria-hidden="true"></span>
+  </section>
+
+  <section class="sec s-velvet" id="rsvp" data-block="rsvp" hidden="">
+    <div class="wrap">
+      <div class="rsvp" id="rsvpBox">
+        <p class="rsvp-demo" id="rsvpDemoNote">Răspunsul tău este salvat pe acest dispozitiv.</p>
+        <h2 class="t" id="rsvpHeading">Ne vei fi alături?</h2>
+        <p class="sub"></p>
+        <form id="form" novalidate="">
+          <div class="f">
+            <label for="gName">Numele tău complet</label>
+            <input class="in" id="gName" name="name" autocomplete="name" required="" aria-describedby="gNameErr">
+            <p class="err" id="gNameErr" hidden="">Te rugăm să scrii numele tău ca să știm cine a răspuns</p>
+          </div>
+          <fieldset class="f">
+            <legend>Vei participa?</legend>
+            <div class="choice">
+              <label><input type="radio" name="come" value="yes"> Da, cu mare drag</label>
+              <label><input type="radio" name="come" value="no"> Din păcate, nu pot ajunge</label>
+              <label><input type="radio" name="come" value="later"> Voi răspunde puțin mai târziu</label>
+            </div>
+            <p class="err" id="comeErr" hidden="">Te rugăm să alegi o opțiune</p>
+          </fieldset>
+          <div class="only-yes">
+            <div class="f">
+              <label for="plus">Vin împreună cu</label>
+              <input class="in" id="plus" name="plus" placeholder="Numele complet al partenerului" autocomplete="off">
+              <small>Lasă necompletat dacă vii singur(ă)</small>
+            </div>
+            <div class="f">
+              <label for="food">Alergii sau preferințe alimentare</label>
+              <input class="in" id="food" name="food" placeholder="De exemplu, fără nuci">
+            </div>
+            <div class="f">
+              <label for="song">O melodie care te va ridica la dans</label>
+              <input class="in" id="song" name="song" placeholder="Artist și melodie">
+            </div>
+          </div>
+          <div class="f">
+            <label for="msg">Un mesaj pentru miri</label>
+            <textarea class="in" id="msg" name="msg"></textarea>
+          </div>
+          <fieldset class="f" id="rsvpParts"></fieldset>
+          <button class="btn btn--wide" type="submit">Trimite răspunsul</button>
+        </form>
+        <div class="done" id="done" role="status" tabindex="-1">
+          <p class="p" id="doneP">Răspunsul tău a fost salvat pe acest dispozitiv.</p>
+          <div class="ticket" id="ticket" hidden="">
+            <span class="ticket__h">Invitație pentru</span>
+            <span class="ticket__name" id="tkName"></span>
+            <span class="ticket__plus" id="tkPlus"></span>
+            <dl class="ticket__grid">
+              <div><dt>Data</dt><dd id="tkDate">Sâmbătă, 12 Iunie 2027</dd></div>
+              <div><dt>Ora</dt><dd id="tkTime">18:00</dd></div>
+              <div class="w"><dt>Locația</dt><dd id="tkPlace">Mayorall</dd></div>
+            </dl>
+          </div>
+          <div class="btns"><button class="btn" id="again" type="button">Modifică răspunsul</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec closing" id="closing" data-block="end">
+    <div class="wrap">
+      <h2 class="t rv" id="closeHeading">Până ne revedem</h2>
+      <div class="cd rv" role="timer" aria-label="Timpul rămas până la nuntă">
+        <div><b data-cd="d">0</b><span>zile</span></div><i aria-hidden="true">:</i>
+        <div><b data-cd="h">0</b><span>ore</span></div><i aria-hidden="true">:</i>
+        <div><b data-cd="m">0</b><span>minute</span></div>
+      </div>
+      <div class="love rv"><p id="loveLead">Cu drag,</p><p class="s" id="loveNames">Marin<em>&amp;</em>Adriana</p></div>
+    </div>
+  </section>
+</main>
+<div class="dock" id="dock" hidden=""><a class="btn btn--gold" href="#rsvp">Confirmă prezența</a></div>
+<audio id="bgMusic" loop="" preload="auto"></audio>
+<button class="music-btn is-visible" id="musicBtn" type="button" aria-label="Dezactivează muzica">
+  <svg class="music-icon music-icon--on" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"></path>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+    <path d="M18.5 5.5a9.5 9.5 0 0 1 0 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+  </svg>
+  <svg class="music-icon music-icon--off" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"></path>
+    <line x1="15" y1="9" x2="21" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+    <line x1="21" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
+  </svg>
+</button>
+<script src="./calendar.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
