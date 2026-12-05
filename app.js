@@ -490,6 +490,7 @@
                 done = true;
                 intro.classList.add("is-still");
                 showNames();
+                markVideoDone();
                 try {
                   dec.close();
                 } catch (e) {}
@@ -561,7 +562,24 @@
       } catch (e) {}
       intro.classList.add("is-still", "is-playing");
       showNames();
+      markVideoDone();
     }
+
+    function markVideoDone() {
+      if (window.scrollY > 10) {
+        intro.classList.add("is-scrolled");
+        return;
+      }
+      intro.classList.add("is-video-done");
+    }
+
+    function onFirstScroll() {
+      if (window.scrollY > 10) {
+        intro.classList.add("is-scrolled");
+        removeEventListener("scroll", onFirstScroll);
+      }
+    }
+    addEventListener("scroll", onFirstScroll, { passive: true });
 
     function showNames() {
       if (named) return;
@@ -578,7 +596,10 @@
       if (mode === "video" && film.currentTime >= EVENT.namesAt) showNames();
     });
     film.addEventListener("ended", function () {
-      if (mode === "video") showNames();
+      if (mode === "video") {
+        showNames();
+        markVideoDone();
+      }
     });
     film.addEventListener("error", function () {
       if (!vidReady) vidReady = true;
