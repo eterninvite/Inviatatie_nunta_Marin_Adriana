@@ -225,47 +225,38 @@
   var applySurfaceImages = function () {};
   (function lockLightSurfaces() {
     try {
-      var size = 256;
+      var size = 320;
       var c = document.createElement("canvas");
       c.width = size;
       c.height = size;
       var ctx = c.getContext("2d");
       if (!ctx) return;
 
-      function makePhotoJpeg(r, g, b, spread) {
-        var img = ctx.createImageData(size, size);
-        var d = img.data;
-        var seed = (r * 37 + g * 19 + b * 11) | 1;
-        for (var y = 0; y < size; y++) {
-          var waveY = Math.sin((y / size) * Math.PI * 2) * (spread * 0.45);
-          for (var x = 0; x < size; x++) {
-            var idx = (y * size + x) * 4;
-            var waveX = Math.cos((x / size) * Math.PI * 2) * (spread * 0.35);
-            seed = (seed * 1664525 + 1013904223) | 0;
-            var n = ((seed >>> 24) / 255 - 0.5) * spread + waveY + waveX;
-            d[idx] = Math.max(0, Math.min(255, Math.round(r + n)));
-            d[idx + 1] = Math.max(0, Math.min(255, Math.round(g + n * 0.92)));
-            d[idx + 2] = Math.max(0, Math.min(255, Math.round(b + n * 0.85)));
-            d[idx + 3] = 255;
-          }
-        }
-        ctx.putImageData(img, 0, 0);
-        return c.toDataURL("image/jpeg", 0.92);
+      function makeSmoothPng(c1, c2) {
+        ctx.clearRect(0, 0, size, size);
+        var grad = ctx.createLinearGradient(0, 0, size * 0.35, size);
+        grad.addColorStop(0, c1);
+        grad.addColorStop(1, c2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, size, size);
+        return c.toDataURL("image/png");
       }
 
-      var paperSrc = makePhotoJpeg(250, 243, 235, 16);
-      var pearlSrc = makePhotoJpeg(246, 237, 229, 16);
-      var pgBackSrc = makePhotoJpeg(230, 219, 207, 16);
-      var panelSrc = makePhotoJpeg(253, 249, 244, 14);
-      var rubyBtnSrc = makePhotoJpeg(143, 20, 38, 18);
-      var inkJpeg = makePhotoJpeg(59, 7, 16, 16);
-      var rubyJpeg = makePhotoJpeg(143, 20, 38, 16);
-      var pearlTextJpeg = makePhotoJpeg(247, 238, 230, 14);
+      var paperSrc = makeSmoothPng("#fdfaf6", "#f4ebe1");
+      var pearlSrc = makeSmoothPng("#faf3ec", "#f1e5da");
+      var pgBackSrc = makeSmoothPng("#ebe1d6", "#dfd2c4");
+      var panelSrc = makeSmoothPng("#fefcfa", "#f8f1e9");
+      var rubyBtnSrc = makeSmoothPng("#9b182c", "#7f1021");
+      var inkPng = makeSmoothPng("#3b0710", "#470a15");
+      var rubyPng = makeSmoothPng("#8f1426", "#9e192d");
+      var phPng = makeSmoothPng("#9b6a72", "#8d5d65");
+      var pearlTextPng = makeSmoothPng("#fbf5ef", "#f3e7dc");
 
       var root = document.documentElement.style;
-      root.setProperty("--ink-jpeg", 'url("' + inkJpeg + '")');
-      root.setProperty("--ruby-jpeg", 'url("' + rubyJpeg + '")');
-      root.setProperty("--pearl-text-jpeg", 'url("' + pearlTextJpeg + '")');
+      root.setProperty("--ink-jpeg", 'url("' + inkPng + '")');
+      root.setProperty("--ruby-jpeg", 'url("' + rubyPng + '")');
+      root.setProperty("--ph-jpeg", 'url("' + phPng + '")');
+      root.setProperty("--pearl-text-jpeg", 'url("' + pearlTextPng + '")');
 
       function ensureBgImg(el, src, wrapClass) {
         if (!el) return;
@@ -318,25 +309,6 @@
       };
 
       applySurfaceImages();
-
-      var emb = new Image();
-      emb.onload = function () {
-        try {
-          var ec = document.createElement("canvas");
-          ec.width = 512;
-          ec.height = 512;
-          var ectx = ec.getContext("2d");
-          if (!ectx) return;
-          ectx.drawImage(emb, 0, 0, 512, 512);
-          ectx.fillStyle = "rgba(247, 238, 230, 0.74)";
-          ectx.fillRect(0, 0, 512, 512);
-          pearlSrc = ec.toDataURL("image/jpeg", 0.9);
-          document.querySelectorAll(".s-pearl > .pearl-bg > .surface-bg").forEach(function (img) {
-            img.src = pearlSrc;
-          });
-        } catch (err) {}
-      };
-      emb.src = "./assets/emboss.jpg";
     } catch (e) {}
   })();
 
@@ -791,8 +763,8 @@
       var eh = env.offsetHeight;
       var nh = note.offsetHeight;
       var top = eh * 0.12;
-      var lift = Math.max(0, top + nh - eh * 0.56);
-      env.style.marginTop = Math.max(0, lift - top + 40) + "px";
+      var lift = Math.max(0, top + nh - eh * 0.62);
+      env.style.marginTop = Math.max(0, lift - top + 32) + "px";
       note.style.setProperty("--rise", (risen ? -lift : 0) + "px");
       if (!risen) note.style.setProperty("--cut", Math.max(0, top + nh - eh + 16) + "px");
     }
@@ -1286,15 +1258,63 @@
         }
       });
 
+      var mirroredInputs = [].slice.call(dForm.querySelectorAll(".in--mirrored"));
+      function syncMirror(inp) {
+        if (!inp || !inp.parentElement) return;
+        var m = inp.parentElement.querySelector(".in-mirror");
+        if (!m) return;
+        var ph = inp.dataset.ph != null ? inp.dataset.ph : inp.getAttribute("placeholder") || "";
+        if (inp.dataset.ph == null) {
+          inp.dataset.ph = ph;
+          inp.setAttribute("placeholder", "");
+        }
+        var v = inp.value;
+        if (v) {
+          m.textContent = v;
+          m.classList.remove("is-ph");
+        } else {
+          m.textContent = ph;
+          m.classList.add("is-ph");
+        }
+        m.scrollLeft = inp.scrollLeft;
+      }
+      function syncAllMirrors() {
+        mirroredInputs.forEach(syncMirror);
+      }
+      mirroredInputs.forEach(function (inp) {
+        syncMirror(inp);
+        ["input", "change", "keyup", "scroll"].forEach(function (ev) {
+          inp.addEventListener(ev, function () {
+            syncMirror(inp);
+          });
+        });
+      });
+
+      function setStepperVal(id, val) {
+        var inp = $(id);
+        var disp = $(id + "Val");
+        if (inp) inp.value = String(val);
+        if (disp) disp.textContent = String(val);
+      }
+      dForm.querySelectorAll(".stepper").forEach(function (st) {
+        var targetId = st.getAttribute("data-for");
+        var min = targetId === "dAdults" ? 1 : 0;
+        var max = 15;
+        st.querySelectorAll(".stepper__btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var inp = $(targetId);
+            var cur = parseInt(inp ? inp.value : min, 10);
+            if (isNaN(cur)) cur = min;
+            var next = Math.max(min, Math.min(max, cur + parseInt(b.getAttribute("data-step"), 10)));
+            setStepperVal(targetId, next);
+            if ($(targetId + "Err")) $(targetId + "Err").hidden = true;
+            buzz(8);
+          });
+        });
+      });
+
       dName.addEventListener("input", function () {
         if (dName.value.trim()) $("dNameErr").hidden = true;
-      });
-      dAdults.addEventListener("input", function () {
-        if (parseInt(dAdults.value, 10) >= 1) $("dAdultsErr").hidden = true;
-      });
-      dMinors.addEventListener("input", function () {
-        var v = parseInt(dMinors.value, 10);
-        if (!isNaN(v) && v >= 0) $("dMinorsErr").hidden = true;
       });
       if (dTransportFrom) {
         dTransportFrom.addEventListener("input", function () {
@@ -1413,6 +1433,9 @@
 
       detailsAgain.addEventListener("click", function () {
         dForm.reset();
+        setStepperVal("dAdults", 1);
+        setStepperVal("dMinors", 0);
+        syncAllMirrors();
         syncVisibility();
         dGameDup.hidden = true;
         dBookDup.hidden = true;

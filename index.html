@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Gilda+Display&display=swap">
   <link rel="preload" href="./assets/film-ruby-first.jpg" as="image">
-  <link rel="stylesheet" href="./style.css?v=7">
-  <script src="./invitation-config.js?v=7"></script>
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script src="./invitation-config.js?v=8"></script>
 </head>
 <body>
 <header class="intro" id="intro" role="button" tabindex="0" aria-label="Marin &amp; Adriana">
@@ -58,7 +58,7 @@
   <section class="sec s-silk letter" id="letter" data-block="letter">
     <div class="wrap">
       <div class="env" id="env" aria-label="Scrisoare">
-        <div class="env__back"></div>
+        <div class="env__back"><img class="env__img" src="./assets/envelope-bordeaux.webp" alt="" aria-hidden="true"></div>
         <article class="note" id="note">
           <img class="note__pin" src="./assets/pearl-pin.webp" alt="" aria-hidden="true"><span class="note__hole" aria-hidden="true"></span>
           <h2 id="dear">Dragă familie și prieteni</h2>
@@ -66,7 +66,7 @@
           <p class="letter__godparents" id="letterGodparents"><span>Alături de nănașii</span><strong>Irina &amp; Vadim</strong></p>
           <p class="letter__sig" id="letterSig">Marin &amp; Adriana</p>
         </article>
-        <div class="env__front"></div>
+        <div class="env__front"><img class="env__img" src="./assets/envelope-bordeaux.webp" alt="" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -136,7 +136,10 @@
 
           <div class="f">
             <label for="dName">Nume și prenume</label>
-            <input class="in" id="dName" name="nume" type="text" autocomplete="name" placeholder="Ex: Popescu Andrei" required="" aria-describedby="dNameErr">
+            <div class="in-wrap">
+              <span class="in-mirror is-ph" aria-hidden="true">Ex: Popescu Andrei</span>
+              <input class="in in--mirrored" id="dName" name="nume" type="text" autocomplete="name" placeholder="Ex: Popescu Andrei" required="" aria-describedby="dNameErr">
+            </div>
             <p class="err" id="dNameErr" hidden="">Te rugăm să scrii numele și prenumele.</p>
           </div>
 
@@ -152,12 +155,22 @@
           <div class="f-row" id="dPersonsWrap">
             <div class="f">
               <label for="dAdults">Persoane mature</label>
-              <input class="in" id="dAdults" name="mature" type="number" min="1" max="15" value="1" inputmode="numeric" aria-describedby="dAdultsErr">
+              <div class="stepper" data-for="dAdults">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Scade numărul de persoane mature"><span>−</span></button>
+                <span class="stepper__val" id="dAdultsVal">1</span>
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Crește numărul de persoane mature"><span>+</span></button>
+                <input id="dAdults" name="mature" type="hidden" value="1">
+              </div>
               <p class="err" id="dAdultsErr" hidden="">Minim 1 persoană matură.</p>
             </div>
             <div class="f">
               <label for="dMinors">Minori</label>
-              <input class="in" id="dMinors" name="minori" type="number" min="0" max="15" value="0" inputmode="numeric" aria-describedby="dMinorsErr">
+              <div class="stepper" data-for="dMinors">
+                <button class="stepper__btn" type="button" data-step="-1" aria-label="Scade numărul de minori"><span>−</span></button>
+                <span class="stepper__val" id="dMinorsVal">0</span>
+                <button class="stepper__btn" type="button" data-step="1" aria-label="Crește numărul de minori"><span>+</span></button>
+                <input id="dMinors" name="minori" type="hidden" value="0">
+              </div>
               <p class="err" id="dMinorsErr" hidden="">Număr invalid.</p>
             </div>
           </div>
@@ -176,7 +189,10 @@
 
           <div class="f" id="dTransportFromWrap" hidden="">
             <label for="dTransportFrom">De unde aveți nevoie de transport?</label>
-            <input class="in" id="dTransportFrom" name="transportDeUnde" type="text" placeholder="Ex: Chișinău / Ungheni" autocomplete="off" aria-describedby="dTransportFromErr">
+            <div class="in-wrap">
+              <span class="in-mirror is-ph" aria-hidden="true">Ex: Chișinău / Ungheni</span>
+              <input class="in in--mirrored" id="dTransportFrom" name="transportDeUnde" type="text" placeholder="Ex: Chișinău / Ungheni" autocomplete="off" aria-describedby="dTransportFromErr">
+            </div>
             <p class="err" id="dTransportFromErr" hidden="">Te rugăm să scrii localitatea de unde ai nevoie de transport.</p>
           </div>
         </article>
@@ -199,7 +215,10 @@
                 </div>
                 <div class="f gift-panel__field">
                   <label for="dGame">Adaugă jocul pe care îl aduci <span class="opt">(opțional)</span></label>
-                  <input class="in" id="dGame" name="joc" type="text" placeholder="Ex: Catan, Activity, Alias..." autocomplete="off">
+                  <div class="in-wrap">
+                    <span class="in-mirror is-ph" aria-hidden="true">Ex: Catan, Activity, Alias...</span>
+                    <input class="in in--mirrored" id="dGame" name="joc" type="text" placeholder="Ex: Catan, Activity, Alias..." autocomplete="off">
+                  </div>
                   <p class="warn" id="dGameDup" hidden="">Acest joc a fost deja ales de alt invitat — poți alege altul ca să nu se repete.</p>
                 </div>
               </div>
@@ -218,7 +237,10 @@
                 </div>
                 <div class="f gift-panel__field">
                   <label for="dBook">Adaugă cartea pe care o aduci <span class="opt">(opțional)</span></label>
-                  <input class="in" id="dBook" name="carte" type="text" placeholder="Ex: Titlul cărții – Autor" autocomplete="off">
+                  <div class="in-wrap">
+                    <span class="in-mirror is-ph" aria-hidden="true">Ex: Titlul cărții – Autor</span>
+                    <input class="in in--mirrored" id="dBook" name="carte" type="text" placeholder="Ex: Titlul cărții – Autor" autocomplete="off">
+                  </div>
                   <p class="warn" id="dBookDup" hidden="">Această carte a fost deja aleasă de alt invitat — poți alege alta ca să nu se repete.</p>
                 </div>
               </div>
@@ -330,7 +352,7 @@
     <line x1="21" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></line>
   </svg>
 </button>
-<script src="./calendar.js?v=7"></script>
-<script src="./app.js?v=7"></script>
+<script src="./calendar.js?v=8"></script>
+<script src="./app.js?v=8"></script>
 </body>
 </html>
